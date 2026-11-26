@@ -22,7 +22,9 @@ Now set for the 2nd edition: Sunday 29 – Monday 30 November 2026
   Your hosts → Contribution → sign-off.
 - Photography removed from the "What do you want to do?" options.
 - "Photograph the hosts without asking" removed from the Don't list.
-- Contribution: ₹3,000 per guest, paid via https://razorpay.me/@movingartsprogram
+- Contribution (2nd edition): ₹5,000 solo sharing a room, ₹8,000 solo full
+  room, ₹10,000 couple, kids free. Paid via https://razorpay.me/@movingartsprogram
+  (1st edition was ₹3,000 per guest).
 - Sign-off: "One last thing. This is going to be rough..."
 - Couples fill in one form: "Are you coming with a partner?" opens a partner
   section with their own food, allergies, spice, drinks, swimming and injury.
