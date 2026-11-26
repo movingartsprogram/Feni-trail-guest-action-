@@ -1,7 +1,8 @@
 # Feni Trail guest page
 
-The "Before you come" page for guests of The Feni Trail, 17–18 October 2026,
-Dudhsagar Plantation. Live at https://movingartsprogram.github.io/Feni-trail-guest-action-/
+The "Before you come" page for guests of The Feni Trail, Dudhsagar Plantation.
+Now set for the 2nd edition: Sunday 29 – Monday 30 November 2026
+(1st edition was 17–18 October 2026). Live at https://movingartsprogram.github.io/Feni-trail-guest-action-/
 (GitHub Pages, served from `main`).
 
 ## Ground rules
@@ -30,6 +31,11 @@ Dudhsagar Plantation. Live at https://movingartsprogram.github.io/Feni-trail-gue
   (localStorage) until they clear them, on purpose.
 - Answers go to Prashant on WhatsApp (919849690077). Nothing is stored on a
   server.
+- Non-vegetarian guests (and partners) must also tap which meats they eat:
+  Pork, Beef, Mutton, Chicken. The WhatsApp message lists what they eat and
+  what they don't.
+- localStorage prefix changes per edition (`feniTrail2:` for the 2nd) so
+  answers and packing ticks from an earlier edition don't carry over.
 
 ## Still open
 

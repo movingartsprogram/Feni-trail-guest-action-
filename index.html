@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a160a">
-<title>Before you come · The Feni Trail · 17–18 October</title>
+<title>Before you come · The Feni Trail · 29–30 November</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -89,6 +89,7 @@ input[type=text]:focus,input[type=tel]:focus,textarea:focus,.chip input:focus-vi
 .err{color:var(--err);font-size:17px;min-height:1.4em;margin:10px 0 0}
 .err.ok{color:var(--fg)}
 .note{font-size:16.5px;font-style:italic}
+.field.meat{margin-top:-10px;padding:14px 0 2px 16px;border-left:2px solid var(--accent)}
 
 /* pack + dos */
 .pack label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dotted var(--line)}
@@ -144,10 +145,10 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
 
 <header class="dark hero trail">
   <div class="wrap">
-    <div class="brand">The Feni Trail<small>A MAP Exclusive</small></div>
+    <div class="brand">The Feni Trail<small>A MAP Exclusive · Second Edition</small></div>
     <h1>Twelve people. <em>One farm.</em> One night.</h1>
     <div class="count" aria-live="polite"><b id="days">–</b><span id="daysLabel">days to go</span></div>
-    <p class="dates">Saturday 17 to Sunday 18 October. Dudhsagar Plantation.</p>
+    <p class="dates">Sunday 29 to Monday 30 November. Dudhsagar Plantation.</p>
   </div>
 </header>
 
@@ -178,6 +179,15 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <label class="chip"><input type="checkbox" value="Eggetarian"><span>Eggetarian</span></label>
         <label class="chip"><input type="checkbox" value="Vegan"><span>Vegan</span></label>
         <label class="chip"><input type="checkbox" value="Fish but no meat"><span>Fish, no meat</span></label>
+      </div>
+    </div>
+    <div class="field meat" id="meatF" hidden><div class="q">Which meats do you eat?</div>
+      <span class="hint">Tap every one that applies. The kitchen buys and cooks by this.</span>
+      <div class="chips" data-group="meat">
+        <label class="chip"><input type="checkbox" value="Pork"><span>Pork</span></label>
+        <label class="chip"><input type="checkbox" value="Beef"><span>Beef</span></label>
+        <label class="chip"><input type="checkbox" value="Mutton"><span>Mutton</span></label>
+        <label class="chip"><input type="checkbox" value="Chicken"><span>Chicken</span></label>
       </div>
     </div>
     <div class="field"><label for="avoid">Allergies, or anything you can't eat?</label><span class="hint">Say if it is serious</span><textarea id="avoid"></textarea></div>
@@ -229,6 +239,15 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <label class="chip"><input type="checkbox" value="Eggetarian"><span>Eggetarian</span></label>
         <label class="chip"><input type="checkbox" value="Vegan"><span>Vegan</span></label>
         <label class="chip"><input type="checkbox" value="Fish but no meat"><span>Fish, no meat</span></label>
+      </div>
+    </div>
+    <div class="field meat" id="p2meatF" hidden><div class="q">Which meats do they eat?</div>
+      <span class="hint">Tap every one that applies. The kitchen buys and cooks by this.</span>
+      <div class="chips" data-group="p2meat">
+        <label class="chip"><input type="checkbox" value="Pork"><span>Pork</span></label>
+        <label class="chip"><input type="checkbox" value="Beef"><span>Beef</span></label>
+        <label class="chip"><input type="checkbox" value="Mutton"><span>Mutton</span></label>
+        <label class="chip"><input type="checkbox" value="Chicken"><span>Chicken</span></label>
       </div>
     </div>
     <div class="field"><label for="p2avoid">Their allergies, or anything they can't eat?</label><span class="hint">Say if it is serious</span><textarea id="p2avoid"></textarea></div>
@@ -292,7 +311,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
     <button class="btn ghost" id="copy" type="button">Copy my answers instead</button>
     <button class="btn ghost" id="clear" type="button">Clear my answers</button>
     <p class="err" id="err" role="alert"></p>
-    <p class="note muted">Your answers are kept on this phone until you send them, so you can come back and finish later. They go to Prashant and are used only to plan the weekend.</p>
+    <p class="note muted">Your answers are kept on this phone until you send them, so you can come back and finish later. They go to Prashant and are used only to plan the trip.</p>
     </div>
   </div>
 </section>
@@ -320,7 +339,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <h3>Do</h3>
         <ul>
           <li>Arrive in daylight, with time to spare.</li>
-          <li>Eat with every drink. Food and water will be there all weekend.</li>
+          <li>Eat with every drink. Food and water will be there the whole time.</li>
           <li>Ask questions. Everyone here has a story.</li>
           <li>Sit close for Elvis, phone away until the set ends.</li>
         </ul>
@@ -334,14 +353,14 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         </ul>
       </div>
     </div>
-    <p class="note muted" style="margin-top:28px">You are driving yourself. Saturday's drive is the one to plan. For Sunday's, agree with whoever you are travelling with who is driving home, and leave when you are properly clear.</p>
+    <p class="note muted" style="margin-top:28px">You are driving yourself. Sunday's drive is the one to plan. For Monday's, agree with whoever you are travelling with who is driving home, and leave when you are properly clear.</p>
   </div>
 </section>
 
 <section class="dark trail" id="plan">
   <div class="wrap">
     <p class="eyebrow">Chapter IV</p>
-    <h2>Saturday, roughly</h2>
+    <h2>Sunday, roughly</h2>
     <p>We go with the flow. These times are a rough idea, not a promise. Nobody is checking a watch. You are here to chill, eat well and meet interesting people. If something runs long because it is good, it runs long.</p>
     <div class="tl">
       <div class="r"><span class="t">From 12 noon</span><span class="d"><b>Arrive.</b> Settle in, find your room, find the water.</span></div>
@@ -350,7 +369,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
       <div class="r"><span class="t">8 pm</span><span class="d"><b>Elvis Lobo.</b> Live, solo, under the open sky.</span></div>
       <div class="r"><span class="t">9.30 pm</span><span class="d"><b>Dinner and barbecue.</b></span></div>
       <div class="r"><span class="t">Around 11 pm</span><span class="d"><b>Scorpio and Moon spotting.</b> If we are lucky.</span></div>
-      <div class="r"><span class="t">Sunday</span><span class="d"><b>A slow breakfast.</b> Leave when you are ready.</span></div>
+      <div class="r"><span class="t">Monday</span><span class="d"><b>A slow breakfast.</b> Leave when you are ready.</span></div>
       <div class="r"><span class="t">Location</span><span class="d" id="pin"></span></div>
     </div>
   </div>
@@ -373,7 +392,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
       <div>
         <h3>Prashant</h3>
         <p class="role">The brain behind the trip, and your organiser</p>
-        <p>He put this weekend together. If you need something, find him. If you need nothing, find him anyway.</p>
+        <p>He put this trip together. If you need something, find him. If you need nothing, find him anyway.</p>
       </div>
     </div>
   </div>
@@ -384,7 +403,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
     <p class="eyebrow">Chapter VI</p>
     <h2>Your contribution</h2>
     <p class="amt"><b>₹3,000</b><span>per guest</span></p>
-    <p>Pay your share for the weekend through our Razorpay page. If you are paying for someone else too, pay ₹3,000 for each person.</p>
+    <p>Pay your share for the trip through our Razorpay page. If you are paying for someone else too, pay ₹3,000 for each person.</p>
     <p class="note muted">Please add your name in the note so we can match the payment to you.</p>
     <a class="btn" href="https://razorpay.me/@movingartsprogram" target="_blank" rel="noopener">Pay on Razorpay <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
@@ -407,7 +426,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
 /* CONFIG: paste the farm's Google Maps link into pin when you have it. */
 var CFG = {
   whatsapp: "919849690077",
-  eventDate: [2026,10,17],
+  eventDate: [2026,11,29],
   pin: "https://maps.app.goo.gl/jqbQekK1drK5zQNX9"
 };
 
@@ -514,8 +533,9 @@ function todayIST(){
   document.addEventListener("visibilitychange",function(){if(document.hidden) set(false);});
 })();
 
-function save(k,v){try{localStorage.setItem("feniTrial:"+k,v);}catch(e){}}
-function load(k){try{return localStorage.getItem("feniTrial:"+k);}catch(e){return null;}}
+var KEY="feniTrail2:"; /* new prefix per edition */
+function save(k,v){try{localStorage.setItem(KEY+k,v);}catch(e){}}
+function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
 
 document.querySelectorAll(".pack input[type=checkbox]").forEach(function(cb){
   cb.checked = load("pack:"+cb.dataset.k)==="1";
@@ -548,13 +568,26 @@ function showPartner(){
 }
 document.querySelector('.chips[data-group="party"]').addEventListener("change",showPartner);
 showPartner();
+function nonveg(px){return chips(px+"food")[0]==="Non-vegetarian";}
+function showMeat(){
+  document.getElementById("meatF").hidden=!nonveg("");
+  document.getElementById("p2meatF").hidden=!nonveg("p2");
+}
+document.querySelector('.chips[data-group="food"]').addEventListener("change",showMeat);
+document.querySelector('.chips[data-group="p2food"]').addEventListener("change",showMeat);
+showMeat();
 
 function person(L,px,label){
   L.push(label);
   L.push("Name: "+val(px+"name"));
   if(px==="") L.push("Phone: "+val("phone"));
   else if(val(px+"phone")) L.push("Phone: "+val(px+"phone"));
-  L.push("Food: "+(chips(px+"food").join(", ")||"-"));
+  var food=chips(px+"food").join(", ")||"-";
+  if(nonveg(px)){
+    var eats=chips(px+"meat"), no=["Pork","Beef","Mutton","Chicken"].filter(function(m){return eats.indexOf(m)<0;});
+    food+=" (eats "+eats.join(", ")+(no.length?"; no "+no.join(", "):"")+")";
+  }
+  L.push("Food: "+food);
   L.push("Allergies / can't eat: "+(val(px+"avoid")||"None"));
   L.push("Spice: "+(chips(px+"spice").join(", ")||"-"));
   L.push("Drinks: "+(chips(px+"drink").join(", ")||"-"));
@@ -564,7 +597,7 @@ function person(L,px,label){
 }
 function build(){
   var L=[], two=couple();
-  L.push("Hi Prashant, "+(two?"our":"my")+" details for 17–18 October at Dudhsagar.");
+  L.push("Hi Prashant, "+(two?"our":"my")+" details for 29–30 November at Dudhsagar (2nd edition).");
   L.push("");
   person(L,"",two?"*Person 1*":"*Me*");
   if(two){person(L,"p2","*Person 2 (partner)*");L.push("*Both of us*");}
@@ -580,8 +613,10 @@ function check(){
   if(!val("name")){e.textContent="Add your name first.";document.getElementById("name").focus();return false;}
   if(!val("phone")){e.textContent="Add your phone number so we can reach you.";document.getElementById("phone").focus();return false;}
   if(!chips("food").length){e.textContent="Choose what you eat. It decides what we cook.";return false;}
+  if(nonveg("")&&!chips("meat").length){e.textContent="Tap the meats you eat: pork, beef, mutton or chicken.";return false;}
   if(couple()&&!val("p2name")){e.textContent="Add your partner's name.";document.getElementById("p2name").focus();return false;}
   if(couple()&&!chips("p2food").length){e.textContent="Choose what your partner eats.";return false;}
+  if(couple()&&nonveg("p2")&&!chips("p2meat").length){e.textContent="Tap the meats your partner eats.";return false;}
   if(!val("emerg")){e.textContent="Add an emergency contact, a name and a number.";document.getElementById("emerg").focus();return false;}
   return true;
 }
@@ -598,12 +633,12 @@ document.getElementById("copy").addEventListener("click",function(){
 });
 document.getElementById("clear").addEventListener("click",function(){
   if(!confirm("Clear all your answers on this page?")) return;
-  IDS.forEach(function(id){document.getElementById(id).value="";try{localStorage.removeItem("feniTrial:f:"+id);}catch(e){}});
+  IDS.forEach(function(id){document.getElementById(id).value="";try{localStorage.removeItem(KEY+"f:"+id);}catch(e){}});
   document.querySelectorAll(".chips").forEach(function(g){
     g.querySelectorAll("input").forEach(function(i){i.checked=false;});
-    try{localStorage.removeItem("feniTrial:c:"+g.dataset.group);}catch(e){}
+    try{localStorage.removeItem(KEY+"c:"+g.dataset.group);}catch(e){}
   });
-  showPartner();
+  showPartner(); showMeat();
   var e=document.getElementById("err");e.className="err ok";e.textContent="Cleared.";
 });
 })();
