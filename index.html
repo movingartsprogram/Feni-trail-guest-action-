@@ -89,7 +89,7 @@ input[type=text]:focus,input[type=tel]:focus,textarea:focus,.chip input:focus-vi
 .err{color:var(--err);font-size:17px;min-height:1.4em;margin:10px 0 0}
 .err.ok{color:var(--fg)}
 .note{font-size:16.5px;font-style:italic}
-.field.meat{margin-top:-10px;padding:14px 0 2px 16px;border-left:2px solid var(--accent)}
+.field.sub{margin-top:-10px;padding:14px 0 2px 16px;border-left:2px solid var(--accent)}
 
 /* pack + dos */
 .pack label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dotted var(--line)}
@@ -182,7 +182,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <label class="chip"><input type="checkbox" value="Fish but no meat"><span>Fish, no meat</span></label>
       </div>
     </div>
-    <div class="field meat" id="meatF" hidden><div class="q">Which meats do you eat?</div>
+    <div class="field sub" id="meatF" hidden><div class="q">Which meats do you eat?</div>
       <span class="hint">Tap every one that applies. The kitchen buys and cooks by this.</span>
       <div class="chips" data-group="meat">
         <label class="chip"><input type="checkbox" value="Pork"><span>Pork</span></label>
@@ -227,6 +227,13 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <label class="chip"><input type="checkbox" value="With my partner"><span>With my partner</span></label>
       </div>
     </div>
+    <div class="field sub" id="roomF" hidden><div class="q">Your room</div>
+      <span class="hint">Sharing means a room with another guest on the trail.</span>
+      <div class="chips" data-group="room" data-single="1">
+        <label class="chip"><input type="checkbox" value="Sharing with another guest (₹5,000)"><span>Share a room · ₹5,000</span></label>
+        <label class="chip"><input type="checkbox" value="A room to myself (₹8,000)"><span>Room to myself · ₹8,000</span></label>
+      </div>
+    </div>
 
     <div id="partner" hidden>
     <h3 class="who">Your partner</h3>
@@ -242,7 +249,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         <label class="chip"><input type="checkbox" value="Fish but no meat"><span>Fish, no meat</span></label>
       </div>
     </div>
-    <div class="field meat" id="p2meatF" hidden><div class="q">Which meats do they eat?</div>
+    <div class="field sub" id="p2meatF" hidden><div class="q">Which meats do they eat?</div>
       <span class="hint">Tap every one that applies. The kitchen buys and cooks by this.</span>
       <div class="chips" data-group="p2meat">
         <label class="chip"><input type="checkbox" value="Pork"><span>Pork</span></label>
@@ -283,6 +290,15 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
 
     <h3 class="who" id="bothHead">A bit more</h3>
     <div class="field"><label for="with">Anyone else you are coming with?</label><span class="hint">Names, and whether you are sharing a car</span><input type="text" id="with"></div>
+
+    <div class="field"><div class="q">Bringing kids?</div>
+      <span class="hint">Kids come free.</span>
+      <div class="chips" data-group="kids" data-single="1">
+        <label class="chip"><input type="checkbox" value="No"><span>No kids</span></label>
+        <label class="chip"><input type="checkbox" value="Yes"><span>Yes</span></label>
+      </div>
+    </div>
+    <div class="field sub" id="kidsF" hidden><label for="kidsinfo">How many, and how old?</label><span class="hint">Helps us plan beds and food for them</span><input type="text" id="kidsinfo"></div>
 
     <div class="field"><div class="q">What do you want to do?</div>
       <div class="chips" data-group="likes">
@@ -553,7 +569,7 @@ document.querySelectorAll(".chips[data-single]").forEach(function(g){
     g.querySelectorAll("input").forEach(function(i){if(i!==e.target) i.checked=false;});
   });
 });
-var IDS=["name","phone","avoid","body","p2name","p2phone","p2avoid","p2body","with","emerg","more"];
+var IDS=["name","phone","avoid","body","p2name","p2phone","p2avoid","p2body","with","kidsinfo","emerg","more"];
 IDS.forEach(function(id){
   var el=document.getElementById(id), v=load("f:"+id);
   if(v) el.value=v;
@@ -575,13 +591,16 @@ function showPartner(){
 document.querySelector('.chips[data-group="party"]').addEventListener("change",showPartner);
 showPartner();
 function nonveg(px){return chips(px+"food")[0]==="Non-vegetarian";}
-function showMeat(){
+function solo(){return chips("party")[0]==="Just me";}
+function kids(){return chips("kids")[0]==="Yes";}
+function showSubs(){
   document.getElementById("meatF").hidden=!nonveg("");
   document.getElementById("p2meatF").hidden=!nonveg("p2");
+  document.getElementById("roomF").hidden=!solo();
+  document.getElementById("kidsF").hidden=!kids();
 }
-document.querySelector('.chips[data-group="food"]').addEventListener("change",showMeat);
-document.querySelector('.chips[data-group="p2food"]').addEventListener("change",showMeat);
-showMeat();
+document.querySelector(".form").addEventListener("change",showSubs);
+showSubs();
 
 function person(L,px,label){
   L.push(label);
@@ -607,6 +626,8 @@ function build(){
   L.push("");
   person(L,"",two?"*Person 1*":"*Me*");
   if(two){person(L,"p2","*Person 2 (partner)*");L.push("*Both of us*");}
+  L.push("Room: "+(two?"Couple (₹10,000)":chips("room")[0]));
+  L.push("Kids: "+(kids()?"Yes, "+val("kidsinfo"):"No"));
   L.push("Also coming with: "+(val("with")||"-"));
   L.push("Want to do: "+(chips("likes").join(", ")||"-"));
   L.push("Would rather skip: "+(chips("skips").join(", ")||"-"));
@@ -620,9 +641,13 @@ function check(){
   if(!val("phone")){e.textContent="Add your phone number so we can reach you.";document.getElementById("phone").focus();return false;}
   if(!chips("food").length){e.textContent="Choose what you eat. It decides what we cook.";return false;}
   if(nonveg("")&&!chips("meat").length){e.textContent="Tap the meats you eat: pork, beef, mutton or chicken.";return false;}
+  if(!chips("party").length){e.textContent="Tell us if you are coming alone or with a partner.";return false;}
+  if(solo()&&!chips("room").length){e.textContent="Choose your room: share a room, or a room to yourself.";return false;}
   if(couple()&&!val("p2name")){e.textContent="Add your partner's name.";document.getElementById("p2name").focus();return false;}
   if(couple()&&!chips("p2food").length){e.textContent="Choose what your partner eats.";return false;}
   if(couple()&&nonveg("p2")&&!chips("p2meat").length){e.textContent="Tap the meats your partner eats.";return false;}
+  if(!chips("kids").length){e.textContent="Tell us if you are bringing kids.";return false;}
+  if(kids()&&!val("kidsinfo")){e.textContent="Tell us how many kids, and how old.";document.getElementById("kidsinfo").focus();return false;}
   if(!val("emerg")){e.textContent="Add an emergency contact, a name and a number.";document.getElementById("emerg").focus();return false;}
   return true;
 }
@@ -644,7 +669,7 @@ document.getElementById("clear").addEventListener("click",function(){
     g.querySelectorAll("input").forEach(function(i){i.checked=false;});
     try{localStorage.removeItem(KEY+"c:"+g.dataset.group);}catch(e){}
   });
-  showPartner(); showMeat();
+  showPartner(); showSubs();
   var e=document.getElementById("err");e.className="err ok";e.textContent="Cleared.";
 });
 })();

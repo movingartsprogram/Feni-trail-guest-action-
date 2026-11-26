@@ -36,6 +36,9 @@ Now set for the 2nd edition: Sunday 29 – Monday 30 November 2026
 - Non-vegetarian guests (and partners) must also tap which meats they eat:
   Pork, Beef, Mutton, Chicken. The WhatsApp message lists what they eat and
   what they don't.
+- Guests must say if they are coming alone or with a partner. Solo guests
+  must choose a room: share (₹5,000) or a room to themselves (₹8,000).
+- Everyone is asked "Bringing kids?"; if yes, how many and how old.
 - localStorage prefix changes per edition (`feniTrail2:` for the 2nd) so
   answers and packing ticks from an earlier edition don't carry over.
 
