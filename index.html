@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a160a">
-<title>Before you come · The Feni Trail · 29–30 November</title>
+<title>Before you come · The Feni Trail · 6–7 February</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -146,10 +146,10 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
 
 <header class="dark hero trail">
   <div class="wrap">
-    <div class="brand">The Feni Trail<small>A MAP Exclusive · Second Edition</small></div>
-    <h1>Twelve people. <em>One farm.</em> One night.</h1>
+    <div class="brand">The Feni Trail<small>A MAP Exclusive · Third Edition</small></div>
+    <h1>A selected few. <em>One farm.</em> One night.</h1>
     <div class="count" aria-live="polite"><b id="days">–</b><span id="daysLabel">days to go</span></div>
-    <p class="dates">Sunday 29 to Monday 30 November. Dudhsagar Plantation.</p>
+    <p class="dates">Saturday 6 to Sunday 7 February. Dudhsagar Plantation.</p>
   </div>
 </header>
 
@@ -370,14 +370,14 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
         </ul>
       </div>
     </div>
-    <p class="note muted" style="margin-top:28px">You are driving yourself. Sunday's drive is the one to plan. For Monday's, agree with whoever you are travelling with who is driving home, and leave when you are properly clear.</p>
+    <p class="note muted" style="margin-top:28px">You are driving yourself. Saturday's drive is the one to plan. For Sunday's, agree with whoever you are travelling with who is driving home, and leave when you are properly clear.</p>
   </div>
 </section>
 
 <section class="dark trail" id="plan">
   <div class="wrap">
     <p class="eyebrow">Chapter IV</p>
-    <h2>Sunday, roughly</h2>
+    <h2>Saturday, roughly</h2>
     <p>We go with the flow. These times are a rough idea, not a promise. Nobody is checking a watch. You are here to chill, eat well and meet interesting people. If something runs long because it is good, it runs long.</p>
     <div class="tl">
       <div class="r"><span class="t">From 12 noon</span><span class="d"><b>Arrive.</b> Settle in, find your room, find the water.</span></div>
@@ -385,8 +385,8 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
       <div class="r"><span class="t">4 pm</span><span class="d"><b>The trail.</b> We gather for the walk through the farm.</span></div>
       <div class="r"><span class="t">8 pm</span><span class="d"><b>Elvis Lobo.</b> Live, solo, under the open sky.</span></div>
       <div class="r"><span class="t">9.30 pm</span><span class="d"><b>Dinner and barbecue.</b></span></div>
-      <div class="r"><span class="t">Around 11 pm</span><span class="d"><b>Scorpio and Moon spotting.</b> If we are lucky.</span></div>
-      <div class="r"><span class="t">Monday</span><span class="d"><b>A slow breakfast.</b> Leave when you are ready.</span></div>
+      <div class="r"><span class="t">Around 11 pm</span><span class="d"><b>Scorpio and star spotting.</b> If we are lucky.</span></div>
+      <div class="r"><span class="t">Sunday</span><span class="d"><b>A slow breakfast.</b> Leave when you are ready.</span></div>
       <div class="r"><span class="t">Location</span><span class="d" id="pin"></span></div>
     </div>
   </div>
@@ -448,7 +448,7 @@ footer .sub{font-style:italic;color:var(--muted);font-size:16px}
 /* CONFIG: paste the farm's Google Maps link into pin when you have it. */
 var CFG = {
   whatsapp: "919849690077",
-  eventDate: [2026,11,29],
+  eventDate: [2027,2,6],
   pin: "https://maps.app.goo.gl/jqbQekK1drK5zQNX9"
 };
 
@@ -555,7 +555,7 @@ function todayIST(){
   document.addEventListener("visibilitychange",function(){if(document.hidden) set(false);});
 })();
 
-var KEY="feniTrail2:"; /* new prefix per edition */
+var KEY="feniTrail3:"; /* new prefix per edition */
 function save(k,v){try{localStorage.setItem(KEY+k,v);}catch(e){}}
 function load(k){try{return localStorage.getItem(KEY+k);}catch(e){return null;}}
 
@@ -622,7 +622,7 @@ function person(L,px,label){
 }
 function build(){
   var L=[], two=couple();
-  L.push("Hi Prashant, "+(two?"our":"my")+" details for 29–30 November at Dudhsagar (2nd edition).");
+  L.push("Hi Prashant, "+(two?"our":"my")+" details for 6–7 February at Dudhsagar (3rd edition).");
   L.push("");
   person(L,"",two?"*Person 1*":"*Me*");
   if(two){person(L,"p2","*Person 2 (partner)*");L.push("*Both of us*");}
